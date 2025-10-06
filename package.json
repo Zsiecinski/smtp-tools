@@ -1,0 +1,26 @@
+{
+  "name": "smtp-tools",
+  "version": "1.0.0",
+  "description": "SMTP testing tools - Chrome extension and Slack bot",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:bot": "npm --workspace apps/slack-bot run start",
+    "build:extension": "npm --workspace apps/extension run build || echo 'extension build skipped'"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "overrides": {
+    "ws": "8.13.0",
+    "@slack/socket-mode": "1.4.0",
+    "@slack/bolt": "3.16.1"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.6"
+  }
+}

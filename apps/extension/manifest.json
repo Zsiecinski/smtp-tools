@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Evey ESP Helper",
+  "version": "1.0.0",
+  "description": "Scrapes SMTP settings from Evey Email Settings and generates Slack /smtpcheck commands",
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Evey ESP Helper"
+  },
+  
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "storage",
+    "webNavigation"
+  ],
+  
+  "host_permissions": [
+    "https://admin.shopify.com/*",
+    "https://*.myshopify.com/*",
+    "https://*.evey.app/*",
+    "https://*.evey-event-management.com/*",
+    "https://*.staytuned.digital/*",
+    "https://*.eveyevents.com/*"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "https://admin.shopify.com/*",
+        "https://*.myshopify.com/*",
+        "https://*.evey.app/*",
+        "https://*.evey-event-management.com/*",
+        "https://*.staytuned.digital/*",
+        "https://*.eveyevents.com/*"
+      ],
+      "js": ["contentScript.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  }
+}
